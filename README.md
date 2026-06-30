@@ -19,7 +19,7 @@ See project spec.
 
 ## Installation
 
-1. Clone the repo
+1. Clone the repositry
 2. Backend:
    ```bash
    cd server
