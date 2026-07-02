@@ -1,18 +1,48 @@
-import mongoose from 'mongoose';
-import passportLocalMongoose from 'passport-local-mongoose';
+import mongoose from "mongoose";
 
-const userSchema = new mongoose.Schema({
-  name: { type: String, required: true },
-  username: { type: String, required: true, unique: true },
-  email: { type: String, required: true, unique: true },
-  avatar: { type: String, default: '' },
-  phone: String,
-  bio: String,
-  city: String,
-  role: { type: String, enum: ['user', 'admin'], default: 'user' },
-}, { timestamps: true });
+const userSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      lowercase: true,
+    },
+    password: {
+      type: String,
+      required: true,
+    },
+    city: {
+      type: String,
+      default: "",
+    },
+    avatar: {
+      type: String,
+      default: "",
+    },
+    bio: {
+      type: String,
+      default: "",
+    },
+    role: {
+      type: String,
+      enum: ["user", "provider", "admin"],
+      default: "user",
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
 
-userSchema.plugin(passportLocalMongoose, { usernameField: 'email' });
+// ❌ DO NOT USE plugin unless you are 100% sure it's correct
+// userSchema.plugin(mongoosePaginate);  ← REMOVE if you had this
 
-const User = mongoose.model('User', userSchema);
+const User = mongoose.model("User", userSchema);
+
 export default User;

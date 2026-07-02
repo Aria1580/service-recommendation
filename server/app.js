@@ -19,12 +19,12 @@ import reviewRoutes from './routes/reviews.js';
 import favoriteRoutes from './routes/favorites.js';
 import recommendationRoutes from './routes/recommendations.js';
 import adminRoutes from './routes/admin.js';
-
+import dotenv from 'dotenv'
 const app = express();
 
 // Connect to DB
 connectDB();
-
+dotenv.config();
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
