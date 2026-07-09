@@ -9,7 +9,6 @@ import xss from 'xss-clean';
 import methodOverride from 'method-override';
 import passport from 'passport';
 import session from 'express-session';
-import connectDB from './config/db.js';
 import configurePassport from './config/passport.js';
 import errorHandler from './middlewares/errorHandler.js';
 import authRoutes from './routes/auth.js';
@@ -19,12 +18,9 @@ import reviewRoutes from './routes/reviews.js';
 import favoriteRoutes from './routes/favorites.js';
 import recommendationRoutes from './routes/recommendations.js';
 import adminRoutes from './routes/admin.js';
-import dotenv from 'dotenv'
+
 const app = express();
 
-// Connect to DB
-connectDB();
-dotenv.config();
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
